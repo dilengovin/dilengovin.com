@@ -1,0 +1,23 @@
+export const metadata = {
+  title: "Rebuilding this site",
+  date: "2026-12-08",
+  summary:
+    "Moving dilengovin.com off a Flask app on Heroku and onto Next.js and Vercel.",
+};
+
+The first version of this site was a single Flask route rendering one HTML
+template, deployed to Heroku. It worked, but it was a server doing a static
+page's job.
+
+This version is a Next.js site. Every page is prerendered at build time and
+served from Vercel's edge network, and every push to GitHub deploys
+automatically, with a preview URL for each branch.
+
+## What changed
+
+- **Next.js + TypeScript** instead of Flask and Jinja templates.
+- **Tailwind CSS** for styling, with light and dark themes.
+- **MDX** for writing, so posts like this one live in the repo next to the code.
+- **Vercel** for hosting, with no server to keep alive.
+
+More soon.
