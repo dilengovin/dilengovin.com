@@ -13,7 +13,7 @@ export const profile = {
   summary:
     "Software engineer specializing in Angular and full-stack web apps, with a growing focus on AI automation using the Claude API, n8n, and MCP.",
   bio: [
-    "I'm a software engineer at AVANA Companies in the Phoenix area. I.ve been migrating a legacy Angular 8 application to a standalone Angular 21, PrimeNG, and Tailwind rewrite while the production system stays live. I also built the shared HTTP and authentication layer used across four applications.",
+    "I'm a software engineer at AVANA Companies in the Phoenix area. I've been migrating a legacy Angular 8 application to a standalone Angular 21, PrimeNG, and Tailwind rewrite while the production system stays live. I also built the shared HTTP and authentication layer used across four applications.",
     "I build AI automation pipelines with n8n, the Claude API, and MCP servers, from enriching legacy blog content to triaging bugs from Slack into Notion. Before AVANA, I spent two and a half years at Honeywell automating maintenance across 5,000+ servers and remediating 100,000+ infrastructure vulnerabilities.",
   ],
 };
