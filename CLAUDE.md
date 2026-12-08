@@ -53,13 +53,14 @@ Done:
   Honeywell ServiceNow Engineer, U of A Eller College, D&D Campaign Manager and
   HWC projects, skills groups, education honors. Internships were dropped to
   match the resume.
+- Runs locally on Windows (Node.js v26 LTS in `C:\Program Files\nodejs`);
+  `npm run lint` and `npm run build` pass.
 
 Next steps:
-1. Get it running locally on Windows (Node.js LTS needed; `npm install`, `npm run dev`).
-2. Review the About copy and the starter blog post.
-3. Import the repo into Vercel and add `dilengovin.com` + `www.dilengovin.com`
+1. Review the About copy and the starter blog post.
+2. Import the repo into Vercel and add `dilengovin.com` + `www.dilengovin.com`
    under Settings → Domains, then set the DNS records Vercel shows at the registrar.
-4. Merge `redesign-nextjs` into `main` (open a PR first if wanted).
+3. Merge `redesign-nextjs` into `main` (open a PR first if wanted).
 
 Ideas not yet done: Open Graph image, a light/dark toggle, analytics
 (e.g. Vercel Analytics), more blog posts.
