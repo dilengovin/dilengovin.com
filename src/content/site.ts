@@ -4,16 +4,17 @@
 export const profile = {
   name: "Dilen Govin",
   role: "Software Engineer",
+  focus: "Angular & Full Stack · AI Automation",
   location: "Phoenix, AZ",
   url: "https://dilengovin.com",
   email: "dilengovin@gmail.com",
   photo: "/profile.jpg",
   resume: "/resume.pdf",
   summary:
-    "Software engineer with 5+ years of experience building reliable, well-tested software for real business needs: internal platforms, automation, and full-stack web apps.",
+    "Software engineer specializing in Angular and full-stack web apps, with a growing focus on AI automation using the Claude API, n8n, and MCP.",
   bio: [
-    "I'm a software engineer based in Phoenix. I spent several years at Honeywell shipping features for a company-wide IT cloud platform: automating workflows, cutting runtime, and building tools that removed more than 100,000 security vulnerabilities from the fleet.",
-    "Lately I've been going deep on modern web development, building full-stack apps with Angular, NestJS, PostgreSQL, React, and Next.js. I like clean architecture, good tests, and software that quietly does its job.",
+    "I'm a software engineer at AVANA Companies in the Phoenix area. I.ve been migrating a legacy Angular 8 application to a standalone Angular 21, PrimeNG, and Tailwind rewrite while the production system stays live. I also built the shared HTTP and authentication layer used across four applications.",
+    "I build AI automation pipelines with n8n, the Claude API, and MCP servers, from enriching legacy blog content to triaging bugs from Slack into Notion. Before AVANA, I spent two and a half years at Honeywell automating maintenance across 5,000+ servers and remediating 100,000+ infrastructure vulnerabilities.",
   ],
 };
 
@@ -35,67 +36,69 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    company: "Honeywell International",
+    company: "AVANA Companies",
     title: "Software Engineer",
+    location: "Peoria, AZ",
+    start: "Apr 2024",
+    end: "Present",
+    highlights: [
+      "Migrated five feature modules from a legacy Angular 8 app into a standalone Angular 21, PrimeNG, and Tailwind rewrite spanning thirteen major versions, keeping production live throughout.",
+      "Led the Angular 17 and 18 upgrades and wrote the Angular 21 modernization audit that re-scoped the work to standalone and zoneless migration.",
+      "Built AI automation pipelines with n8n, the Claude API, and MCP servers, including a Webflow content workflow with Notion-based human review for 90 legacy blog posts and a Slack-to-Notion bug triage system.",
+      "Engineered the shared HTTP layer used across four applications: interceptors, Keycloak/OAuth with route guards, and global error handling.",
+      "Work across the stack: define API contracts, generate typed OpenAPI clients, and build the consuming UI and NgRx state.",
+    ],
+    tech: ["Angular", "TypeScript", "RxJS", "NgRx", "PrimeNG", "Tailwind CSS", "n8n", "Claude API", "MCP"],
+  },
+  {
+    company: "Honeywell International",
+    title: "ServiceNow Engineer (Systems Analyst)",
     location: "Phoenix, AZ",
     start: "Jun 2020",
     end: "Dec 2022",
     highlights: [
-      "Designed and shipped 50+ user-requested features for the corporate IT cloud computing web platform.",
-      "Built a Flask app to schedule monthly patching, removing over 100,000 vulnerabilities and raising platform security by 25%.",
-      "Redesigned the team's transition coordination app, cutting time to completion by 35%.",
-      "Refactored shared JavaScript libraries for a 5% runtime improvement and added new API integrations.",
+      "Automated scheduled maintenance across 5,000+ servers, improving reliability at business-critical US sites.",
+      "Designed remediation workflows that resolved 100,000+ infrastructure vulnerabilities.",
+      "Redesigned the Building Technology Systems order fulfillment workflow, cutting completion time by 35%.",
+      "Built an Agent Intelligence model that classifies IT incidents with 96% accuracy.",
     ],
-    tech: ["Python", "JavaScript", "Flask", "ServiceNow"],
+    tech: ["ServiceNow", "JavaScript", "Python"],
   },
   {
-    company: "University of Arizona, Eller College",
+    company: "University of Arizona, Eller College of Management",
     title: "Software Engineer",
     location: "Tucson, AZ",
     start: "Aug 2018",
     end: "May 2020",
     highlights: [
-      "Implemented faculty-requested features for the Eller Student Management System (eSMS).",
-      "Maintained an xUnit test suite covering 75% of the codebase.",
+      "Developed full-stack features for a university advisor management platform.",
+      "Built RESTful endpoints and server-rendered views consumed by web and Xamarin mobile clients.",
+      "Wrote xUnit tests and resolved production issues across application and database layers.",
     ],
-    tech: [".NET", "C#", "Bootstrap", "Azure"],
-  },
-  {
-    company: "Honeywell International",
-    title: "Software Engineer Intern",
-    location: "Tempe, AZ",
-    start: "May 2019",
-    end: "Aug 2019",
-    highlights: [
-      "Built machine learning models to classify IT help desk tickets.",
-    ],
-    tech: ["Python", "ServiceNow"],
-  },
-  {
-    company: "State Farm Insurance",
-    title: "Software Engineer Intern",
-    location: "Bloomington, IL",
-    start: "May 2018",
-    end: "Aug 2018",
-    highlights: [
-      "Created an internal tool for secure FTP between mainframes and application servers.",
-    ],
-    tech: ["REXX", "Assembly"],
+    tech: ["ASP.NET MVC", "C#", "SQL", "xUnit"],
   },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
   {
     group: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "C#", "Java", "SQL"],
+    items: ["TypeScript", "JavaScript", "C#", "Python", "SQL"],
   },
   {
-    group: "Frameworks",
-    items: ["Angular", "React", "Next.js", "NestJS", "Node.js", ".NET", "Flask"],
+    group: "Frontend",
+    items: ["Angular", "RxJS", "NgRx", "Signals", "PrimeNG", "Tailwind CSS", "Bootstrap", "SCSS"],
   },
   {
-    group: "Tools & platforms",
-    items: ["Git", "Docker", "PostgreSQL", "Prisma", "Azure", "Vercel", "ServiceNow", "Jira"],
+    group: "Backend & data",
+    items: ["ASP.NET MVC", "REST API design", "OpenAPI codegen", "OAuth / Keycloak", "Azure SQL"],
+  },
+  {
+    group: "AI & automation",
+    items: ["Claude API", "n8n", "Model Context Protocol", "Webflow Data API"],
+  },
+  {
+    group: "Tools & testing",
+    items: ["Git", "Docker", "ServiceNow", "Jira", "Jasmine / Karma", "xUnit"],
   },
 ];
 
@@ -112,10 +115,10 @@ export const projects: Project[] = [
   {
     name: "DnD Campaign Manager",
     description:
-      "Full-stack app for running Dungeons & Dragons campaigns: campaigns, characters, quests, and inventory, with session auth and a tested API.",
-    tech: ["Angular", "NestJS", "PostgreSQL", "Prisma", "Docker"],
+      "Campaign manager built with Angular 21 standalone components, Signals, and zoneless change detection. Accounts track campaigns, characters, inventory, and quests, stored in PostgreSQL.",
+    tech: ["Angular 21", "TypeScript", "Signals", "PostgreSQL", "Vitest"],
     repo: "https://github.com/dilengovin/dnd-campaign-manager",
-    period: "2026",
+    period: "Apr 2026 – present",
   },
   {
     name: "dilengovin.com",
@@ -126,12 +129,12 @@ export const projects: Project[] = [
     period: "2020 – present",
   },
   {
-    name: "HardwareC (HWC)",
+    name: "Clocked Digital Logic Simulator (HWC)",
     description:
-      "Honors thesis with graduate students and faculty: a C-like specification language and simulator for teaching clocked digital logic. I built the Python GUI simulator and fleshed out the compiler.",
+      "Honors thesis: a Python simulator and visualizer for clocked digital logic written in Hardware C, built to help professors teach assembly and digital logic.",
     tech: ["Python", "C", "Bison", "Tkinter"],
     repo: "https://github.com/dilengovin/HWC",
-    period: "2019 – 2020",
+    period: "Aug 2019 – May 2020",
   },
 ];
 
@@ -139,5 +142,6 @@ export const education = {
   school: "University of Arizona",
   degree: "B.S. Computer Science",
   minors: ["Business Administration", "History"],
+  honors: ["Honors College", "Magna Cum Laude"],
   graduated: "May 2020",
 };

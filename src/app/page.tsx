@@ -37,7 +37,10 @@ export default async function Home() {
               {profile.name}
             </h1>
             <p className="mt-3 text-lg text-muted">
-              {profile.role} · {profile.location}
+              {profile.role} · {profile.focus}
+            </p>
+            <p className="mt-1 font-mono text-xs text-subtle">
+              {profile.location}
             </p>
           </div>
           <Image
@@ -144,7 +147,8 @@ export default async function Home() {
             </p>
           </div>
           <p className="mt-1 text-sm text-muted">
-            Minors in {education.minors.join(" and ")}
+            {education.honors.join(" · ")} · Minors in{" "}
+            {education.minors.join(" and ")}
           </p>
         </div>
       </Section>
