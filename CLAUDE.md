@@ -1,0 +1,65 @@
+@AGENTS.md
+
+# dilengovin.com
+
+Personal professional site for Dilen Govin, to be served at https://dilengovin.com.
+It replaces an old single-page Flask app that was hosted on Heroku (no longer live).
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack, `cacheComponents` + `partialPrefetching` on),
+  React 19, TypeScript, Tailwind CSS v4, MDX via `@next/mdx`.
+- Hosting target: Vercel (not yet connected). Every page is prerendered at build time.
+- This Next.js version is newer than most training data: check the bundled docs in
+  `node_modules/next/dist/docs/` before using an API you're unsure of (see AGENTS.md).
+
+## Layout
+
+- `src/content/site.ts`: all personal content (profile, links, experience, skills,
+  projects, education). Content updates go here, not in components.
+- `src/content/posts/<slug>.mdx`: blog posts. Each starts with
+  `export const metadata = { title, date: "YYYY-MM-DD", summary }`.
+  The file name is the URL slug.
+- `src/lib/posts.ts`: reads posts (`"use cache"` + `cacheLife("max")`).
+- `src/app/`: `page.tsx` (home: hero, About + skills, Experience, Projects,
+  Writing, Contact), `blog/`, `blog/[slug]/`, `not-found.tsx`, `sitemap.ts`,
+  `robots.ts`, `icon.svg`, `layout.tsx`, `globals.css` (theme tokens + `.prose`).
+- `src/components/`: header, footer, section + tags, inline SVG icons.
+- `public/resume.pdf`, `public/profile.jpg`.
+
+## Conventions
+
+- Theme colors are CSS variables in `globals.css`, exposed to Tailwind as
+  `bg`, `surface`, `fg`, `muted`, `subtle`, `border`, `accent`, `accent-soft`.
+  Light/dark follows the OS `prefers-color-scheme`; no toggle.
+- Keep content factual and sourced from Dilen's resume. Don't put his phone
+  number on the site.
+- Before committing, run `npm run lint` and `npm run build`; both must pass.
+
+## Commands
+
+- `npm run dev`: local dev server at http://localhost:3000
+- `npm run build`: production build (what Vercel runs)
+- `npm run lint`: ESLint
+
+## Status (as of Dec 2026)
+
+Work is on branch `redesign-nextjs`; `main` still holds the old Flask site.
+
+Done:
+- Rebuilt the site in Next.js with all sections and an MDX blog (one starter post,
+  `rebuilding-this-site.mdx`, drafted in Dilen's voice: he should review it).
+- Content updated from his Nov 2026 resume: AVANA Companies (Apr 2024 – present),
+  Honeywell ServiceNow Engineer, U of A Eller College, D&D Campaign Manager and
+  HWC projects, skills groups, education honors. Internships were dropped to
+  match the resume.
+
+Next steps:
+1. Get it running locally on Windows (Node.js LTS needed; `npm install`, `npm run dev`).
+2. Review the About copy and the starter blog post.
+3. Import the repo into Vercel and add `dilengovin.com` + `www.dilengovin.com`
+   under Settings → Domains, then set the DNS records Vercel shows at the registrar.
+4. Merge `redesign-nextjs` into `main` (open a PR first if wanted).
+
+Ideas not yet done: Open Graph image, a light/dark toggle, analytics
+(e.g. Vercel Analytics), more blog posts.
