@@ -9,6 +9,7 @@ import {
   skills,
 } from "@/content/site";
 import { formatDate, getPosts } from "@/lib/posts";
+import { PostTitle } from "@/components/post-title";
 import { Section, Tags } from "@/components/section";
 import {
   ArrowUpRightIcon,
@@ -228,9 +229,11 @@ export default async function Home() {
                   {formatDate(post.date)}
                 </time>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-fg transition-colors group-hover:text-accent">
-                    {post.title}
-                  </span>
+                  <PostTitle slug={post.slug}>
+                    <span className="block w-fit font-semibold text-fg transition-colors group-hover:text-accent">
+                      {post.title}
+                    </span>
+                  </PostTitle>
                   <span className="mt-2 block text-sm leading-relaxed text-muted">
                     {post.summary}
                   </span>

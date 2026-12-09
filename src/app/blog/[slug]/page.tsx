@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getPosts, getPostSlugs } from "@/lib/posts";
 import { ArrowLeftIcon } from "@/components/icons";
+import { PostTitle } from "@/components/post-title";
 
 export async function generateStaticParams() {
   const slugs = await getPostSlugs();
@@ -54,9 +55,11 @@ export default async function PostPage({
         <time dateTime={post.date} className="font-mono text-xs text-subtle">
           {formatDate(post.date)}
         </time>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
-          {post.title}
-        </h1>
+        <PostTitle slug={post.slug}>
+          <h1 className="mt-2 w-fit text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+            {post.title}
+          </h1>
+        </PostTitle>
         <p className="mt-3 text-lg text-muted">{post.summary}</p>
       </header>
       <div className="prose mt-10">

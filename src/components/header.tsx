@@ -9,7 +9,10 @@ const nav = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 bg-bg/70 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-40 bg-bg/70 backdrop-blur-md"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-4 px-6">
         <Link
           href="/"
