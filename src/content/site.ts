@@ -6,15 +6,19 @@ export const profile = {
   role: "Software Engineer",
   focus: "Angular & Full Stack · AI Automation",
   location: "Phoenix, AZ",
+  availability: "Open to opportunities",
   url: "https://dilengovin.com",
   email: "dilengovin@gmail.com",
   photo: "/profile.jpg",
   resume: "/resume.pdf",
   summary:
     "Software engineer specializing in Angular and full-stack web apps, with a growing focus on AI automation using the Claude API, n8n, and MCP.",
+  // Hero line. Words wrapped in *asterisks* render in the accent color.
+  pitch:
+    "I build *Angular* and full-stack web apps, with a growing focus on *AI automation* using the Claude API, n8n, and MCP.",
   bio: [
     "I'm a software engineer at AVANA Companies in the Phoenix area. I've been migrating a legacy Angular 8 application to a standalone Angular 21, PrimeNG, and Tailwind rewrite while the production system stays live. I also built the shared HTTP and authentication layer used across four applications.",
-    "I build AI automation pipelines with n8n, the Claude API, and MCP servers, from enriching legacy blog content to triaging bugs from Slack into Notion. Before AVANA, I spent two and a half years at Honeywell automating maintenance across 5,000+ servers and remediating 100,000+ infrastructure vulnerabilities.",
+    "I build AI automation pipelines with n8n, the Claude API, and MCP servers, from enriching legacy blog content to triaging bugs from Slack into Notion.",
   ],
 };
 
@@ -32,6 +36,11 @@ export type Job = {
   end: string;
   highlights: string[];
   tech: string[];
+  /**
+   * Show this job as a single line (`summary`) instead of highlights and
+   * tech tags. Used for roles kept for work-history continuity.
+   */
+  compact?: { summary: string };
 };
 
 export const experience: Job[] = [
@@ -63,6 +72,10 @@ export const experience: Job[] = [
       "Built an Agent Intelligence model that classifies IT incidents with 96% accuracy.",
     ],
     tech: ["ServiceNow", "JavaScript", "Python"],
+    compact: {
+      summary:
+        "Built workflow automation and an incident classification model on the ServiceNow platform.",
+    },
   },
   {
     company: "University of Arizona, Eller College of Management",
