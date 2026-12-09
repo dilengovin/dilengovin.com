@@ -24,7 +24,7 @@ It replaces an old single-page Flask app that was hosted on Heroku (no longer li
 - `src/lib/github.ts`: recent commits and repo freshness from the public GitHub
   API (`"use cache"` + `cacheLife("hours")`; returns null on failure so the UI
   hides). Optional `GITHUB_TOKEN` env var raises the rate limit.
-- `src/app/`: `page.tsx` (home: hero, About + skills, Experience, Projects,
+- `src/app/`: `page.tsx` (home: hero, About + skills, Experience, Education, Projects,
   Recently shipped, Writing, Contact), `blog/`, `blog/[slug]/`, `not-found.tsx`,
   `sitemap.ts`, `robots.ts`, `icon.svg`, `opengraph-image.tsx`, `layout.tsx`,
   `globals.css` (theme tokens, scroll reveal, view transitions, `.prose`).
