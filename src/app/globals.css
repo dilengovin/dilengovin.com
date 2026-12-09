@@ -86,6 +86,13 @@ body {
   }
 }
 
+/* In a list of cards, fade the cards that aren't hovered. */
+@media (hover: hover) {
+  .dim-siblings:has(> :hover) > :not(:hover) {
+    opacity: 0.5;
+  }
+}
+
 /* Long-form styles for MDX posts. */
 .prose {
   color: var(--muted);
