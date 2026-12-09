@@ -171,7 +171,9 @@ export default async function Home() {
             {education.school} · {education.honors.join(" · ")} · Minors in{" "}
             {education.minors.join(" and ")}
           </p>
-          <p className="font-mono text-xs text-subtle">{education.graduated}</p>
+          <p className="shrink-0 font-mono text-xs whitespace-nowrap text-subtle">
+            {education.graduated}
+          </p>
         </div>
         <a
           href={profile.resume}
