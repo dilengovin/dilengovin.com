@@ -9,6 +9,8 @@ import {
   skills,
 } from "@/content/site";
 import { formatDate, getPosts } from "@/lib/posts";
+import { getGitHubActivity } from "@/lib/github";
+import { GitHubActivity } from "@/components/github-activity";
 import { PostTitle } from "@/components/post-title";
 import { Section, Tags } from "@/components/section";
 import {
@@ -43,8 +45,17 @@ const rowCard =
   "-mx-5 flex flex-col gap-2 rounded-xl border border-transparent p-5 transition duration-200 hover:border-accent/20 hover:bg-surface sm:flex-row sm:gap-6";
 const rowDate = "shrink-0 pt-0.5 font-mono text-xs text-subtle sm:w-36";
 
+/** "dnd-campaign-manager" from "https://github.com/dilengovin/dnd-campaign-manager". */
+function repoName(url: string | undefined): string | undefined {
+  return url?.replace(/\/$/, "").split("/").pop();
+}
+
 export default async function Home() {
-  const posts = (await getPosts()).slice(0, 3);
+  const [allPosts, activity] = await Promise.all([
+    getPosts(),
+    getGitHubActivity(),
+  ]);
+  const posts = allPosts.slice(0, 3);
 
   return (
     <>
@@ -174,6 +185,8 @@ export default async function Home() {
         <ul className="dim-siblings grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
           {projects.map((project) => {
             const href = project.href ?? project.repo;
+            const name = repoName(project.repo);
+            const updated = name ? activity?.pushedAgo[name] : undefined;
             return (
               <li
                 key={project.name}
@@ -203,11 +216,18 @@ export default async function Home() {
                   {project.description}
                 </p>
                 <Tags items={project.tech} />
+                {updated && (
+                  <p className="font-mono text-[11px] text-subtle">
+                    Updated {updated}
+                  </p>
+                )}
               </li>
             );
           })}
         </ul>
       </Section>
+
+      {activity && <GitHubActivity commits={activity.commits} />}
 
       <Section
         id="writing"
