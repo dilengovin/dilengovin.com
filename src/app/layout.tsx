@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Spotlight } from "@/components/spotlight";
 import { profile } from "@/content/site";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <Spotlight />
         <Header />
         <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-6">
           {children}
