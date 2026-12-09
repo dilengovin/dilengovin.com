@@ -21,17 +21,28 @@ It replaces an old single-page Flask app that was hosted on Heroku (no longer li
   `export const metadata = { title, date: "YYYY-MM-DD", summary }`.
   The file name is the URL slug.
 - `src/lib/posts.ts`: reads posts (`"use cache"` + `cacheLife("max")`).
+- `src/lib/github.ts`: recent commits and repo freshness from the public GitHub
+  API (`"use cache"` + `cacheLife("hours")`; returns null on failure so the UI
+  hides). Optional `GITHUB_TOKEN` env var raises the rate limit.
 - `src/app/`: `page.tsx` (home: hero, About + skills, Experience, Projects,
-  Writing, Contact), `blog/`, `blog/[slug]/`, `not-found.tsx`, `sitemap.ts`,
-  `robots.ts`, `icon.svg`, `layout.tsx`, `globals.css` (theme tokens + `.prose`).
-- `src/components/`: header, footer, section + tags, inline SVG icons.
+  Recently shipped, Writing, Contact), `blog/`, `blog/[slug]/`, `not-found.tsx`,
+  `sitemap.ts`, `robots.ts`, `icon.svg`, `opengraph-image.tsx`, `layout.tsx`,
+  `globals.css` (theme tokens, scroll reveal, view transitions, `.prose`).
+- `src/components/`: header, footer, section + tags, inline SVG icons,
+  `spotlight.tsx` (cursor glow, client), `post-title.tsx` (view-transition
+  morph), `github-activity.tsx`.
 - `public/resume.pdf`, `public/profile.jpg`.
 
 ## Conventions
 
 - Theme colors are CSS variables in `globals.css`, exposed to Tailwind as
-  `bg`, `surface`, `fg`, `muted`, `subtle`, `border`, `accent`, `accent-soft`.
-  Light/dark follows the OS `prefers-color-scheme`; no toggle.
+  `bg`, `surface`, `fg`, `muted`, `subtle`, `border`, `accent`, `accent-soft`,
+  `on-accent`. Light/dark follows the OS `prefers-color-scheme`; no toggle.
+- Motion is CSS-first (no animation library): `.reveal` scroll animations,
+  React `<ViewTransition>`, and `.dim-siblings` hover lists. All respect
+  `prefers-reduced-motion`.
+- The Honeywell/ServiceNow role is shown compact (`compact` in `site.ts`): the
+  site focuses on software engineering.
 - Keep content factual and sourced from Dilen's resume. Don't put his phone
   number on the site.
 - Before committing, run `npm run lint` and `npm run build`; both must pass.
@@ -61,8 +72,15 @@ Done:
   on the apex and a `www` CNAME pointing to Vercel (parking records removed,
   Porkbun email-forwarding MX/SPF records kept).
 
-Next steps:
-1. Review the About copy and the starter blog post.
+- UI overhaul on branch `redesign-v2` (Dec 2026): single-column layout with a
+  larger hero, card lists, project cards, cursor spotlight, scroll reveals,
+  post-title view transitions, live GitHub activity, and a generated OG image.
+  Design mockup: https://claude.ai/artifact/5cpBfJgyRRNcHySEx4V5Df
 
-Ideas not yet done: Open Graph image, a light/dark toggle, analytics
-(e.g. Vercel Analytics), more blog posts.
+Next steps:
+1. Review the `redesign-v2` Vercel preview, then open a PR to `main`.
+2. Add `GITHUB_TOKEN` (read-only, public repos) in Vercel env vars.
+3. Review the About copy and the starter blog post.
+
+Ideas not yet done: a light/dark toggle, analytics (e.g. Vercel Analytics),
+⌘K command palette, project case-study pages, more blog posts.
