@@ -16,7 +16,7 @@ import { Section, Tags } from "@/components/section";
 import {
   ArrowUpRightIcon,
   GitHubIcon,
-  GraduationCapIcon,
+  ArizonaBlockAIcon,
   LinkedInIcon,
   MailIcon,
 } from "@/components/icons";
@@ -176,8 +176,8 @@ export default async function Home() {
 
       <Section id="education" title="Education">
         <div className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
-            <GraduationCapIcon width={20} height={20} />
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-bg">
+            <ArizonaBlockAIcon width={24} height={24} />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
