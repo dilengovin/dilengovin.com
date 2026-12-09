@@ -29,9 +29,8 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title: `${profile.name} | ${profile.role}`,
     description: profile.summary,
-    images: [{ url: profile.photo, width: 1080, height: 1080 }],
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
