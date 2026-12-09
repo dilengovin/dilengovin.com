@@ -114,24 +114,6 @@ export default async function Home() {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <div className="mt-8 flex items-start gap-4 rounded-xl border border-border bg-surface p-5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
-            <GraduationCapIcon width={20} height={20} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <h3 className="font-semibold text-fg">{education.degree}</h3>
-              <p className="shrink-0 font-mono text-xs whitespace-nowrap text-subtle">
-                {education.graduated}
-              </p>
-            </div>
-            <p className="mt-1 text-sm text-muted">{education.school}</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {education.honors.join(" · ")} · Minors in{" "}
-              {education.minors.join(" and ")}
-            </p>
-          </div>
-        </div>
         <dl className="mt-10 grid gap-6 sm:grid-cols-2">
           {skills.map((group) => (
             <div key={group.group}>
@@ -190,6 +172,27 @@ export default async function Home() {
         >
           View full résumé →
         </a>
+      </Section>
+
+      <Section id="education" title="Education">
+        <div className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
+            <GraduationCapIcon width={20} height={20} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <h3 className="font-semibold text-fg">{education.degree}</h3>
+              <p className="shrink-0 font-mono text-xs whitespace-nowrap text-subtle">
+                {education.graduated}
+              </p>
+            </div>
+            <p className="mt-1 text-sm text-muted">{education.school}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {education.honors.join(" · ")} · Minors in{" "}
+              {education.minors.join(" and ")}
+            </p>
+          </div>
+        </div>
       </Section>
 
       <Section id="projects" title="Projects">
