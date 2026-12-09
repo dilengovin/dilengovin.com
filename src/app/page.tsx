@@ -176,7 +176,7 @@ export default async function Home() {
 
       <Section id="education" title="Education">
         <div className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-bg">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#AB0520]">
             <ArizonaBlockAIcon width={24} height={24} />
           </span>
           <div className="min-w-0 flex-1">
