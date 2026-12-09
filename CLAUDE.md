@@ -44,7 +44,8 @@ It replaces an old single-page Flask app that was hosted on Heroku (no longer li
 
 ## Status (as of Dec 2026)
 
-Work is on branch `redesign-nextjs`; `main` still holds the old Flask site.
+Live at https://www.dilengovin.com (apex redirects to www). `main` deploys to
+production on Vercel; other branches get preview URLs.
 
 Done:
 - Rebuilt the site in Next.js with all sections and an MDX blog (one starter post,
@@ -55,12 +56,13 @@ Done:
   match the resume.
 - Runs locally on Windows (Node.js v26 LTS in `C:\Program Files\nodejs`);
   `npm run lint` and `npm run build` pass.
+- Merged into `main` (PR #1). GitHub Pages turned off for the repo.
+- Deployed on Vercel. Domain is registered at Porkbun; its DNS has an `A` record
+  on the apex and a `www` CNAME pointing to Vercel (parking records removed,
+  Porkbun email-forwarding MX/SPF records kept).
 
 Next steps:
 1. Review the About copy and the starter blog post.
-2. Import the repo into Vercel and add `dilengovin.com` + `www.dilengovin.com`
-   under Settings → Domains, then set the DNS records Vercel shows at the registrar.
-3. Merge `redesign-nextjs` into `main` (open a PR first if wanted).
 
 Ideas not yet done: Open Graph image, a light/dark toggle, analytics
 (e.g. Vercel Analytics), more blog posts.
