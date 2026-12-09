@@ -1,27 +1,41 @@
 # dilengovin.com
-Personal portfolio website for Dilen Govin. Built using Flask and HTML/CSS while being hosted on Heroku
 
-# Installation
-Follow this to run the website locally on your machine, must have [python](https://www.python.org/) and [pip](https://pip.pypa.io/en/stable/) installed
-1. Clone this repository
+Personal site for Dilen Govin: about, experience, projects, and writing.
+
+Built with [Next.js](https://nextjs.org) (App Router, TypeScript), Tailwind CSS
+and MDX, and deployed on [Vercel](https://vercel.com). Every page is prerendered
+at build time.
+
+## Editing content
+
+- **Profile, links, experience, skills, projects, education:** `src/content/site.ts`
+- **Blog posts:** add `src/content/posts/<slug>.mdx`, starting with:
+
+  ```mdx
+  export const metadata = {
+    title: "Post title",
+    date: "2026-12-08",
+    summary: "One-sentence summary shown in lists and link previews.",
+  };
+  ```
+
+  The file name becomes the URL: `/blog/<slug>`.
+- **Resume / photo:** replace `public/resume.pdf` and `public/profile.jpg`.
+
+## Running locally
+
+Requires Node.js 20.9 or newer.
+
 ```bash
-gh repo clone dilengovin/dilengovin.com
+npm install
+npm run dev
 ```
-2. Start your own virtual environment (venv), optionally can be done with [VSCode](https://code.visualstudio.com/docs/python/tutorial-flask)
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-(For Windows)
-```bash
-python -m venv venv
-YOUR_PROJECT_DIRECTORY/.venv/Scripts/Activate.ps1
-```
-3. Install all modules from requirements.txt, this will give Flask, Gunicorn, etc..
-```bash
-pip install -r requirements.txt
-```
-4. Run the app locally
-```bash
-python -m flask run
-```
+
+Then open http://localhost:3000. `npm run build` makes a production build and
+`npm run lint` runs ESLint.
+
+## Deployment
+
+The repository is connected to Vercel: pushes to `main` deploy to production,
+and every other branch gets its own preview URL. The `dilengovin.com` domain is
+pointed at Vercel through DNS records set in the domain registrar.
