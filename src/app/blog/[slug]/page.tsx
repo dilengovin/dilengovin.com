@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { alt, size } from "@/app/opengraph-image";
 import { formatDate, getPosts, getPostSlugs } from "@/lib/posts";
 import { ArrowLeftIcon } from "@/components/icons";
 import { PostTitle } from "@/components/post-title";
@@ -29,6 +30,8 @@ export async function generateMetadata({
       title: post.title,
       description: post.summary,
       publishedTime: post.date,
+      // Setting openGraph here drops the image inherited from the root layout.
+      images: [{ url: "/opengraph-image", ...size, alt }],
     },
   };
 }
