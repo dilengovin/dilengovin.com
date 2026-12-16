@@ -2,8 +2,8 @@ import { links, profile } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-6 py-8 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+    <footer className="mt-20">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-6 py-10 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {profile.name} · {profile.location}
         </p>

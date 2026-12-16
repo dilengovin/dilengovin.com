@@ -12,11 +12,15 @@ export function Section({
   action?: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="pt-20">
-      <div className="mb-8 flex items-baseline justify-between gap-4">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="reveal pt-24 sm:pt-28"
+    >
+      <div className="mb-6 flex items-baseline justify-between gap-4">
         <h2
           id={`${id}-title`}
-          className="font-mono text-xs font-medium tracking-[0.2em] text-accent uppercase"
+          className="font-mono text-xs font-medium tracking-[0.12em] text-fg uppercase"
         >
           {title}
         </h2>
@@ -33,7 +37,7 @@ export function Tags({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted"
+          className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[11px] leading-none text-accent"
         >
           {item}
         </li>

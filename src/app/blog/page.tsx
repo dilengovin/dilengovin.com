@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getPosts } from "@/lib/posts";
+import { PostTitle } from "@/components/post-title";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -26,14 +27,16 @@ export default async function BlogIndex() {
               >
                 {formatDate(post.date)}
               </time>
-              <h2 className="mt-1 text-lg font-semibold">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="text-fg transition-colors hover:text-accent"
-                >
-                  {post.title}
-                </Link>
-              </h2>
+              <PostTitle slug={post.slug}>
+                <h2 className="mt-1 w-fit text-lg font-semibold">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="text-fg transition-colors hover:text-accent"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+              </PostTitle>
               <p className="mt-2 leading-relaxed text-muted">{post.summary}</p>
             </article>
           </li>
